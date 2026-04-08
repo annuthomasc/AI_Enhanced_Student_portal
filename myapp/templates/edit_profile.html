@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Profile - Scope India Project{% endblock %}
+
+{% block content %}
+<style>
+    .container {
+        border: 2px solid #4CAF50;
+        color: #191970;
+        text-align: left;
+        width: 100%;
+        max-width: 1200px;
+        margin: 50px auto;
+        margin-bottom: 100px;
+        padding: 20px;
+        background-color: white;
+        border-radius: 10px;
+        position: relative;
+    }
+    .logout {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+    }
+    .logout_font {
+        color: #191970;
+        background-color: #4CAF50;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .logout_font:hover {
+        background-color: #45a049;
+    }
+    a {
+        color: #4CAF50;
+        text-decoration: none;
+    }
+    a:hover {
+        text-decoration: underline;
+    }
+    .form-group {
+        margin-bottom: 15px;
+    }
+    .form-group label {
+        font-weight: bold;
+    }
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+    button[type="submit"] {
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button[type="submit"]:hover {
+        background-color: #45a049;
+    }
+</style>
+<div class="container">
+    <div>
+        <a href="{% url 'studentdash' %}">Back to Student Dashboard Page</a>
+    </div>
+    <div class="logout">
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout_font">Logout</button>
+        </form>
+    </div>
+    <div>
+        <h1>Student Profile</h1>
+    </div>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">
+            {{ form.as_p }}
+        </div>
+        <button type="submit">Save Changes</button>
+    </form>
+</div>
+{% endblock %}

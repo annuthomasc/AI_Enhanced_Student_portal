@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{% block title %}Scope India Project{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+	<style>
+        body {
+            background: linear-gradient(to right, #000025,  #2a508a);
+            color: #191970;
+            position: relative;
+            font-family: "Trirong", serif;
+        }
+        
+        .menu {
+            list-style-type: none;
+            padding: 0;
+            background-color: white;
+            position: fixed;
+            top: 10px;
+            left: 0;
+            width: 110px;
+            height: 40px;
+            margin: 0;
+            border-radius: 0 20px 20px 0;
+        }
+        .menu li {
+            display: block;
+        }
+        .menu a {
+            display: block;
+            color: #191970;
+            text-align: left;
+            padding: 10px;
+            text-decoration: none;
+        }
+        .menu a:hover {
+            background-color: #191970;
+            color: white;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+        .menu .submenu {
+            display: none;
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            background-color: white;
+            border-radius: 0 20px 20px 0;
+        }
+        .menu .submenu li {
+            display: block;
+        }
+        .menu .submenu a {
+            padding: 10px 16px;
+        }
+        .menu:hover .submenu {
+            display: block;
+        }
+        footer {
+            text-align: center;
+            color: white;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            margin-top: 130px;
+        }
+        .p1 {
+            font-size: smaller;
+            margin: 2px 0;
+            padding: 0;
+        }
+        .a1{
+            color: #4CAF50;
+            text-align: left;
+            display:block;
+            margin-top: 10px;
+        }
+	</style>
+</head>
+<body>
+    <div class="base"></div>
+    <ul class="menu">
+        <li><a href="{% url 'home' %}">Home</a>
+            <ul class="submenu">
+                <!-- <li><a href="{% url 'home' %}">Home</a></li> -->
+                <li><a href="{% url 'about' %}">About Us</a></li>
+                <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                <li><a href="{% url 'register' %}">Signup</a></li>
+                <li><a href="{% url 'login' %}">Login</a></li>
+                <li><a href="{% url 'studentdash' %}">Dashboard</a></li>
+            </ul>
+        </li>
+    </ul>
+    <div>
+        {% block content %}{% endblock %}
+    </div>
+    
+    <footer>
+        <img src="{% static 'images/iso.png' %}" alt="ISO Certification" width="200px" height="50px">
+        <p class="p1">An ISO 9001:2015 Certified Company</p>
+        <p class="p1">&copy; All Rights Reserved Suffix E Solutions © 2007-2024.</p>
+        <p class="p1">
+            <i class="bi bi-telephone" style="color: white; margin-right: 5px;"></i> 9745936073 (TPK) 9745936073 (TVM) 7592939481 (EKM) 8075536185 (NGL)
+        </p>
+        <p class="p1">
+            <i class="bi bi-envelope" style="color: white; margin-right: 5px;"></i>
+            <a href="mailto:info@scopeindia.org?sub=Hello" style="color: white;text-decoration: none;">info@scopeindia.org</a>
+        </p>
+        <p class="p1">
+            <i class="bi bi-globe" style="color: white; margin-right: 5px;"></i>
+            <a href="https://scopeindia.org" target="_blank" style="color: white; text-decoration: none;">www.scopeindia.org</a>
+        </p>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/scope.india.3" class="bi bi-facebook"></a>
+            <a href="https://www.linkedin.com/company/scope-india-software-and-networking-education/" class="bi bi-linkedin"></a>
+            <a href="https://www.instagram.com/scopeindia" class="bi bi-instagram"></a>
+        </div>
+    </footer>
+    
+    
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login - Scope India Project{% endblock %}
+
+{% block content %}
+    <style>
+        .container {
+            width: 700px;
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            background-color: white;
+            margin: 100px auto;
+        }
+        .container h2 {
+            color: #191970;
+            margin-bottom: 20px;
+        }
+        .container p {
+            margin: 10px 0;
+        }
+
+        .container form button {
+            height: 40px;
+            width: 120px;
+            font-size: 14px;
+            border-radius: 8px;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: 2px solid white;
+            cursor: pointer;
+        }
+
+        .container form input[type="text"],
+        .container form input[type="password"],
+        .container form input[type="email"] {
+            margin-bottom: 15px;
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 70%;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            color: #191970;
+        }
+        .check_box {
+            margin: 10px 0;
+            font-size: 14px;
+            color: #333;
+        }
+        label{
+            color: #191970;
+        }
+    </style>
+    
+    <div class="container">
+        <img src="{% static 'images/user.png' %}" alt="user" width="50px" height="50px">
+        <p> Have you Registerd?  <a style="color: green;" href="{% url 'register' %}">Click here to Register!</a></p>
+        <p style="color: red;">First Time Login? <a style="color: green;" href="{% url 'sendemail' %}">Generate Password via Email</a></p><hr>
+        
+        {% if form %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div style="color:red; margin-bottom:10px;">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% if form.non_field_errors %}
+            <div style="color:red; margin-bottom:10px;">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+            <form method="POST">
+                {% csrf_token %}
+                <div>
+                    <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+                    {{ form.username }}
+                </div>
+                <div>
+                    <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+                    {{ form.password }}
+                </div>
+                <button type="submit">Login</button>
+                <br>
+                <div class="check_box">
+                    <label><input type="checkbox" name="keep_logged_in"> Keep me logged in</label>
+                </div>
+                <hr>
+                <p style="color: red;">Forgot your password? <a style="color: green;" href="{% url 'password_reset' %}">Reset it here</a></p>
+            </form>
+        {% endif %}
+    </div>
+{% endblock %}

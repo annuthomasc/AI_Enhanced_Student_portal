@@ -1,0 +1,221 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register - Scope India Project{% endblock %}
+
+{% block content %}
+<style>
+    .container {
+        border: 2px solid #4CAF50;
+        color: #191970;
+        text-align: left;
+        width: 1150px;
+        margin: 50px auto;
+        padding: 20px;
+        background-color: white;
+        border-radius: 10px;
+    }
+
+    .container form input[type="text"],
+    .container form input[type="password"],
+    .container form input[type="email"],
+    .container form select,
+    .container form input[type="file"] {
+        display: block;
+        margin: 10px auto;
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        width: 90%;
+        background-color: #f0f0f0;
+        color: #333;
+    }
+
+    .container form input[type="checkbox"] {
+        margin: 5px;
+    }
+
+    .container form button {
+        padding: 10px;
+        background-color: #4CAF50;
+        color: white;
+        height: 40px;
+        width: 100px;
+        font-size: 14px;
+        border: 2px solid white;
+        border-radius: 12px;
+    }
+    
+    .container form button:hover {
+        background-color: #45a049;
+        text-align: center;
+    }
+
+    .errorlist {
+        color: red;
+        font-size: 14px;
+        margin: 5px 0;
+    }
+    
+    .form-group {
+        margin-bottom: 15px;
+    }
+    a{
+        text-decoration: none;
+    }
+
+    .home-image-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            margin-top: 30px;
+        }
+
+        .home-image-container img {
+            margin-right: 20px;
+            /* border: 2px solid #000025; */
+            box-shadow: 0px 5px 5px 0px #4b6286;
+        }
+
+        .home-message {
+            background-color: white;
+            color: #00398d;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 16px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0px 10px 10px 0px #4b6286;
+        }
+
+        .carousel-item .row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .collapse.full-width {
+        width: 100vw;
+        max-width: 180%;
+        padding: 20px;
+        border: 2px solid #4CAF50;
+        border-radius: 10px;
+        background-color: white;
+        position: relative;
+        left: calc(-50vw + 40%); /* Center the full-width element */
+    }
+
+        .collapse {
+            margin-top: 20px;
+    }
+
+    
+</style>
+
+<div class="container">
+    
+    <div class="home-image-container">
+        <img src="{% static 'images/home1.png' %}" alt="Home Image" width="600px" height="200px">
+        <div class="home-message">
+            Gives 100% FREE Placement support to all SCOPE INDIA Students!!!
+        </div>
+    </div><hr>
+
+    <div class="row">
+        <!-- Login Section -->
+        <div class="col-md-6">
+            <div class="form-container">
+                <h5>Already Registered? <a style="color: #4CAF50;" href="{% url 'login' %}">Click here to Login!</a></h5>
+            </div>
+        </div>
+
+        <!-- Register Section -->
+        <div class="col-md-6">
+            <div class="form-container">
+                <h5>New Student? 
+                    <a style="color: #4CAF50;" href="#" data-bs-toggle="collapse" data-bs-target="#registration-form" aria-expanded="false" aria-controls="registration-form">Signup!</a></h5>
+                <div class="collapse full-width" id="registration-form">
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {% for field in form %}
+                            <div class="form-group">
+                                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+                                {% if field.errors %}
+                                    <div class="errorlist">
+                                        {% for error in field.errors %}
+                                            <div>{{ error }}</div>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                        <button type="submit">Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div><hr><br>
+
+    
+    <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="row">
+                    <div class="col-4">
+                        <a href="https://scopeindia.org/dot-net-core-mvc-mssql-full-stack-advanced-internship-course">
+                            <img src="{% static 'images/image1.png' %}" class="d-block" alt="First slide" width="360px" height="200px">
+                        </a>
+                    </div>
+                    <div class="col-4">
+                        <img src="{% static 'images/image2.png' %}" class="d-block" alt="Second slide" width="360px" height="200px">
+                    </div>
+                    <div class="col-4">
+                        <img src="{% static 'images/image3.png' %}" class="d-block" alt="Third slide" width="360px" height="200px">
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="row">
+                    
+                    <div class="col-4">
+                        <img src="{% static 'images/image4.png' %}" class="d-block" alt="Fourth slide" width="360px" height="200px">
+                    </div>
+                    <div class="col-4">
+                        <img src="{% static 'images/image5.png' %}" class="d-block" alt="Fifth slide" width="360px" height="200px">
+                    </div>
+                    <div class="col-4">
+                        <img src="{% static 'images/image6.png' %}" class="d-block" alt="Sixth slide" width="360px" height="200px">
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="row">
+                    <div class="col-4">
+                        <img src="{% static 'images/image7.png' %}" class="d-block" alt="7th slide" width="360px" height="200px">
+                    </div>
+                    <div class="col-4">
+                        <img src="{% static 'images/image8.png' %}" class="d-block" alt="8th slide" width="360px" height="200px">
+                    </div>
+                    <div class="col-4">
+                        <img src="{% static 'images/image9.png' %}" class="d-block" alt="9th slide" width="360px" height="200px">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div><hr>
+    
+
+    
+</div>
+{% endblock %}

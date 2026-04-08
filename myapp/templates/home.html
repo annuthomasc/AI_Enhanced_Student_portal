@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Scope India Project{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            
+            color: white;
+            background: linear-gradient(to right, #000025,  #14386e);
+            font-family: "Trirong", serif;
+            
+        }
+
+        h1, .u1 a, footer p, .carousel-caption {
+            font-family: "Trirong", serif;
+        }
+
+
+        .top-section {
+            height: 30vh;
+            background: url('{% static "images/logo.png" %}') no-repeat center center;
+            background-size: 80%;
+            margin-top: 30px;
+            box-shadow: 0px 10px 10px #4b6286;
+        }
+
+        .carousel-item {
+            height: 500px;
+            
+        }
+
+        .carousel-caption {
+            bottom: 20px;
+        }
+
+        .content {
+            
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .u1 {
+            list-style-type: none;
+            padding: 0;
+            text-align: center;
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 70px;
+        }
+
+        .u1 li {
+            display: inline-block;
+        }
+
+        .u1 a {
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            border: 2px solid white;
+            border-radius: 15px;
+            margin-top: 20px;
+            font-size: large;
+        }
+
+        .u1 a:hover {
+            background-color: white;
+            color: black;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            margin-top: 100px;
+        }
+
+        .p1 {
+            font-size: smaller;
+            margin: 2px 0;
+            padding: 0;
+        }
+        h1{
+            text-align: center;
+            /* margin-top: 50px; */
+            /* border-top: 2px solid black; */
+            /* text-shadow: 2px 2px 2px #ababab; */
+        }
+
+        .home-image-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            margin-top: 30px;
+        }
+
+        .home-image-container img {
+            margin-right: 20px;
+            /* border: 2px solid #000025; */
+            box-shadow: 0px 5px 5px 0px #4b6286;
+        }
+
+        .home-message {
+            background-color: white;
+            color: #00398d;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 16px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0px 10px 10px 0px #4b6286;
+        }
+
+    </style>
+</head>
+<body>
+    
+
+    <div class="top-section">
+        <!-- <h1><em>Welcome to</em></h1> -->
+
+    </div>
+    <ul class="u1">
+        <li><a href="{% url 'about' %}">About Us</a></li>
+        <li><a href="{% url 'contact' %}">Contact Us</a></li>
+        <li><a href="{% url 'register' %}">Register</a></li>
+        <li><a href="{% url 'login' %}">Login</a></li>
+        <li><a href="{% url 'studentdash' %}">Dashboard</a></li>
+    </ul>
+
+    <div class="home-image-container">
+        <img src="{% static 'images/home1.png' %}" alt="Home Image" width="600px" height="200px">
+        <div class="home-message">
+            Gives 100% FREE Placement support to all SCOPE INDIA Students!!!
+        </div>
+    </div>
+    <br><h4 style="text-align: center;"><em>We Offer the following Courses! Click to know more about them!</em></h4>
+
+    <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="d-block w-100">
+                    <div class="carousel-caption d-none d-md-block">
+                        <a href="https://scopeindia.org/dot-net-core-mvc-mssql-full-stack-advanced-internship-course" target="_blank" rel="noopener noreferrer">
+                            <img src="{% static 'images/image1.png' %}" alt="First slide" width="700">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="d-block w-100">
+                    <div class="carousel-caption d-none d-md-block">
+                        <a href="https://scopeindia.org/devops-certification-cloud-administrator-internship-course" target="_blank" rel="noopener noreferrer">
+                            <img src="{% static 'images/image2.png' %}" alt="First slide" width="700">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="d-block w-100">
+                    <div class="carousel-caption d-none d-md-block">
+                        <a href="https://scopeindia.org/php-codeigniter-laravel-mysql-full-stack-advanced-internship-course" target="_blank" rel="noopener noreferrer">
+                            <img src="{% static 'images/image3.png' %}" alt="First slide" width="700">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="d-block w-100">
+                    <div class="carousel-caption d-none d-md-block">
+                        <a href="https://scopeindia.org/azure-certification-cloud-administrator-internship-course" target="_blank" rel="noopener noreferrer">
+                            <img src="{% static 'images/image4.png' %}" alt="First slide" width="700">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="d-block w-100">
+                    <div class="carousel-caption d-none d-md-block">
+                        <a href="https://scopeindia.org/aws-certification-solutions-architect-associate-internship-course" target="_blank" rel="noopener noreferrer">
+                            <img src="{% static 'images/image5.png' %}" alt="First slide" width="700">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="d-block w-100">
+                    <div class="carousel-caption d-none d-md-block">
+                        <a href="https://scopeindia.org/java-spring-mysql-full-stack-advanced-internship-course" target="_blank" rel="noopener noreferrer">
+                            <img src="{% static 'images/image6.png' %}" alt="First slide" width="700">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="d-block w-100">
+                    <div class="carousel-caption d-none d-md-block">
+                        <a href="https://scopeindia.org/networking-server-cloud-computing-internship-course" target="_blank" rel="noopener noreferrer">
+                            <img src="{% static 'images/image7.png' %}" alt="First slide" width="700">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="d-block w-100">
+                    <div class="carousel-caption d-none d-md-block">
+                        <a href="https://scopeindia.org/software-testing-manual-automation-advanced-internship-course" target="_blank" rel="noopener noreferrer">
+                            <img src="{% static 'images/image8.png' %}" alt="First slide" width="700">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="d-block w-100">
+                    <div class="carousel-caption d-none d-md-block">
+                        <a href="https://scopeindia.org/python-django-sqlite-mysql-full-stack-advanced-internship-course" target="_blank" rel="noopener noreferrer">
+                            <img src="{% static 'images/image9.png' %}" alt="First slide" width="700">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+
+        
+      </div>
+    
+      <footer>
+        <img src="{% static 'images/iso.png' %}" alt="ISO Certification" width="200px" height="50px">
+        <p class="p1">An ISO 9001:2015 Certified Company</p>
+        <p class="p1">&copy; All Rights Reserved Suffix E Solutions © 2007-2024.</p>
+        <p class="p1">
+            <i class="bi bi-telephone" style="color: white; margin-right: 5px;"></i> 9745936073 (TPK) 9745936073 (TVM) 7592939481 (EKM) 8075536185 (NGL)
+        </p>
+        <p class="p1">
+            <i class="bi bi-envelope" style="color: white; margin-right: 5px;"></i>
+            <a href="mailto:info@scopeindia.org?sub=Hello" style="color: white;text-decoration: none;">info@scopeindia.org</a>
+        </p>
+        <p class="p1">
+            <i class="bi bi-globe" style="color: white; margin-right: 5px;"></i>
+            <a href="https://scopeindia.org" target="_blank" style="color: white; text-decoration: none;">www.scopeindia.org</a>
+        </p>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/scope.india.3" class="bi bi-facebook"></a>
+            <a href="https://www.linkedin.com/company/scope-india-software-and-networking-education/" class="bi bi-linkedin"></a>
+            <a href="https://www.instagram.com/scopeindia" class="bi bi-instagram"></a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
+

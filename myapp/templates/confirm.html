@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us - Scope India Project{% endblock %}
+
+{% block content %}
+<style>
+    .container {
+        border: 2px solid #4CAF50;
+        text-align:center;
+        width: 1200px;
+        margin: 50px auto;
+        padding: 20px;
+        border-radius: 10px;
+        color: #191970;
+        background-color: white;
+        margin-top: 258px;
+}
+    a {
+            color: #45a049;
+            text-align: center;
+            text-decoration: none;
+        }
+
+</style>
+    <div class="container">
+        <p>Your email has been verified!</p>
+        <a href="{% url 'login' %}">Click here to Login!</a>
+    </div>
+{% endblock %}

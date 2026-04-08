@@ -1,0 +1,190 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us - Scope India Project{% endblock %}
+
+{% block content %}
+    <style>
+        body {
+            color: #191970;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            text-align: center;
+        }
+        .container {
+            display: flex;
+            width: 1400px;
+            padding: 20px;
+            border-radius: 8px;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 50px;
+        }
+        
+        .contacts {
+            display: grid;
+            grid-template-columns: 50% 50%;
+            gap: 10px;
+        }
+        .contact1 {
+            padding: 10px;
+            margin-top: 10px;
+            border: 2px solid #4CAF50;
+            border-radius: 8px;
+            height: 250px;
+            width: 400px;
+            background-color: white;
+        }
+        
+        .container2 {
+            height: 550px;
+            width: 400px;
+            margin-top: 45px;
+            margin-left: 40px;
+            padding: 20px;
+            border: 2px solid #4CAF50;
+            border-radius: 18px;
+            background-color: white;
+        }
+        form input[type="text"],
+        form input[type="email"],
+        form textarea {
+            display: block;
+            padding: 9px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            width: 100%;
+            background-color: #f0f0f0;
+            color: #333;
+            box-sizing: border-box;
+        }
+        form textarea {
+            height: 100px;
+        }
+        form button {
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            height: 40px;
+            width: 100px;
+            border: 2px solid white;
+            border-radius: 12px;
+            margin-left: 100px;
+            
+        }
+        form button:hover {
+            background-color: #45a049;
+        }
+        ul {
+            color: green;
+            text-align: center;
+            text-decoration: none;
+        }
+    </style>
+ 
+    <div class="container">
+        <div>
+            <div class="contacts">
+                <div class="contact1">
+                    <h5>Technopark TVM, Kerala</h5><hr>
+                    <p>Address: Phase 1, Main Gate, Diamond Arcade, Near Technopark, Trivandrum</p>
+                    <p class="p1">
+                        <i class="bi bi-telephone"></i>9745936073
+                    </p>
+                    <p class="p1">
+                        <i class="bi bi-envelope" ></i>
+                        <a href="mailto:technopark@scopeindia.org?sub=Hello" style="color: #191970;">technopark@scopeindia.org</a>
+                    </p>
+                    <p class="p1">
+                        <i class="bi bi-globe"></i>
+                        <a href="https://scopeindia.org" target="_blank" style="color: #191970;"> www.scopeindia.org</a>
+                    </p>
+                </div>
+                <div class="contact1">
+                    <h5>Thampanoor TVM, Kerala</h5><hr>
+                    <p>Address: TC 25/1403/3, Athens Plaza, SS Kovil Road, Thampanoor, Trivandrum, Kerala 695001</p>
+                    <p class="p1">
+                        <i class="bi bi-telephone"></i>9745936073
+                    </p>
+                    
+                    <p class="p1">
+                        <i class="bi bi-envelope" ></i>
+                        <a href="mailto:info@scopeindia.org?sub=Hello" style="color: #191970;">info@scopeindia.org</a>
+                    </p>
+                    <p class="p1">
+                        <i class="bi bi-globe"></i>
+                        <a href="https://scopeindia.org" target="_blank" style="color: #191970;"> www.scopeindia.org</a>
+                    </p>
+                </div>
+                <div class="contact1">
+                    <h5>Kochi, Kerala</h5><hr>
+                    <p>Address: SCOPE INDIA, Vasanth Nagar Rd, near JLN Metro Station, Kaloor, Kochi, Kerala 682025</p>
+                    <p class="p1">
+                        <i class="bi bi-telephone"></i>7592939481
+                    </p>
+                    <p class="p1">
+                        <i class="bi bi-envelope" ></i>
+                        <a href="mailto:kochi@scopeindia.org?sub=Hello" style="color: #191970;">kochi@scopeindia.org</a>
+                    </p>
+                    <p class="p1">
+                        <i class="bi bi-globe"></i>
+                        <a href="https://scopeindia.org" target="_blank" style="color: #191970;"> www.scopeindia.org</a>
+                    </p>
+                </div>
+                <div class="contact1">
+                    <h5>Nagercoil, Tamil Nadu</h5><hr>
+                    <p>Address: SCOPE INDIA, Near WCC College, Palace Rd, Nagercoil, Tamil Nadu 629001</p>
+                    <p class="p1">
+                        <i class="bi bi-telephone"></i>8075536185
+                    </p>
+                    <p class="p1">
+                        <i class="bi bi-envelope" ></i>
+                        <a href="mailto:ngl@scopeindia.org?sub=Hello" style="color: #191970;">ngl@scopeindia.org</a>
+                    </p>
+                    <p class="p1">
+                        <i class="bi bi-globe"></i>
+                        <a href="https://scopeindia.org" target="_blank" style="color: #191970;"> www.scopeindia.org</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container2">
+            <p style="color:#4CAF50">Get a Free call back!</p>
+            <form method="POST" action="{% url 'contact' %}" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Send Email</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal HTML -->
+    <div class="modal fade" id="contactModal" aria-labelledby="contactModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="contactModalLabel">Contact Us</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form method="POST" action="{% url 'contact' %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit">Send Email</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript to trigger modal -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var contactModal = new bootstrap.Modal(document.getElementById('contactModal'));
+            contactModal.show();
+        });
+    </script>
+{% endblock %}
